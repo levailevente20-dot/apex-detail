@@ -1153,9 +1153,12 @@ ul { list-style: none; }
   .navbar__hamburger     { display: flex; z-index: 101; position: relative; }
 
   /* Hero */
-  .hero__content        { padding-top: clamp(5.5rem, 14vw, 8rem); }
-  .hero__stats          { justify-content: space-around; gap: 0; }
-  .hero__stat           { text-align: center; flex: 1; }
+  .hero__content          { padding-top: clamp(5rem, 13vw, 7rem); padding-bottom: 1rem; }
+  .hero__eyebrow          { letter-spacing: 0.2em; margin-bottom: 1.2rem; }
+  .hero__title            { margin-bottom: 1.4rem; }
+  .hero__subtitle         { margin-bottom: 1.8rem; font-size: 0.95rem; }
+  .hero__stats            { justify-content: space-around; gap: 0; padding: 1.2rem 1.5rem 1.5rem; }
+  .hero__stat             { text-align: center; flex: 1; }
   .hero__stat + .hero__stat { border-left: 1px solid var(--white-10); }
   .hero__scroll-indicator { display: none; }
 
@@ -1189,12 +1192,16 @@ ul { list-style: none; }
   .gallery__item { flex: 0 0 85vw; }
 
   /* Hero CTAs */
-  .hero__ctas { flex-direction: column; }
-  .btn        { width: 100%; justify-content: center; }
+  .hero__ctas { flex-direction: column; gap: 0.75rem; }
+  .btn        { width: 100%; justify-content: center; padding: 0.9rem 1.5rem; }
 
   /* Hero stats compact */
-  .hero__stat-num   { font-size: clamp(1.2rem, 5vw, 1.5rem); }
-  .hero__stat-label { font-size: 0.62rem; letter-spacing: 0.12em; }
+  .hero__eyebrow    { font-size: 0.65rem; letter-spacing: 0.15em; }
+  .hero__stat-num   { font-size: clamp(1.1rem, 4.5vw, 1.4rem); }
+  .hero__stat-label { font-size: 0.6rem; letter-spacing: 0.1em; }
+
+  /* Hero subtitle — remove forced line break on small screens */
+  .hero__subtitle br { display: none; }
 
   /* Contact title — long Hungarian word would overflow */
   .contact__big-title { font-size: clamp(1.75rem, 7.5vw, 3rem); }
