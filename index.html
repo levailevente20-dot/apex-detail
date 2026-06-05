@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apex Detail — Prémium autókozmetikai stúdió Budapest szívében. Ceramic coating, paint correction, PPF fóliázás, interior detail.">
+  <meta property="og:title" content="Apex Detail — Prémium Autókozmetika Budapest">
+  <meta property="og:description" content="Az Apex Detail nem csupán tisztít — újjászül. Kézzel végzett kezelések, profi anyagok, tökéletes eredmény.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="kepek/hero-bg.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='serif' font-size='22' font-weight='bold' fill='%23B8965A'%3EA%3C/text%3E%3C/svg%3E">
+  <title>Apex Detail — Prémium Autókozmetika Budapest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <!-- Lenis smooth scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+</head>
+<body>
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-left"></div>
+    <div class="preloader-right"></div>
+    <div class="preloader-content">
+      <div class="preloader-logo">APEX DETAIL</div>
+      <div class="preloader-counter" id="preloaderCount">0%</div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#" class="navbar__logo" aria-label="Apex Detail főoldal">
+        <svg viewBox="0 0 180 44" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="32" font-family="Cormorant Garamond" font-size="30" font-weight="600"
+            fill="#B8965A" letter-spacing="7">APEX</text>
+          <text x="2" y="43" font-family="DM Sans" font-size="10" font-weight="300"
+            fill="#B8965A" letter-spacing="5" opacity="0.85">DETAIL</text>
+        </svg>
+      </a>
+      <button class="navbar__hamburger" id="hamburger" aria-label="Menü megnyitása" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="navbar__menu" id="navMenu" role="list">
+        <li><a href="#services">Szolgáltatások</a></li>
+        <li><a href="#gallery">Munkáink</a></li>
+        <li><a href="#about">Rólunk</a></li>
+        <li><a href="#contact">Kapcsolat</a></li>
+        <li><a href="#contact" class="navbar__cta">IDŐPONTFOGLALÁS</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__bg" id="heroBg">
+      <img src="kepek/hero-bg.png" alt="Prémium autókozmetika stúdió" loading="eager" decoding="async" class="hero__img" id="heroImg">
+      <div class="hero__overlay"></div>
+    </div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">PRÉMIUM AUTÓKOZMETIKA&nbsp;•&nbsp;BUDAPEST</p>
+      <h1 class="hero__title">
+        <span class="line-wrapper"><span class="line">Ragyogj</span></span>
+        <span class="line-wrapper"><span class="line">Minden Úton.</span></span>
+      </h1>
+      <p class="hero__subtitle">Az Apex Detail nem csupán tisztít — újjászül.<br>Kézzel végzett kezelések, profi anyagok, tökéletes eredmény.</p>
+      <div class="hero__ctas">
+        <a href="#contact" class="btn btn--gold magnetic-btn" id="heroCta">IDŐPONTOT FOGLALOK</a>
+        <a href="#gallery" class="btn btn--ghost">MUNKÁINK MEGTEKINTÉSE</a>
+      </div>
+    </div>
+    <div class="hero__stats">
+      <div class="hero__stat"><span class="hero__stat-num">847+</span><span class="hero__stat-label">elvégzett kezelés</span></div>
+      <div class="hero__stat"><span class="hero__stat-num">12 ÉV</span><span class="hero__stat-label">tapasztalat</span></div>
+      <div class="hero__stat"><span class="hero__stat-num">4.9★</span><span class="hero__stat-label">értékelés</span></div>
+    </div>
+    <div class="hero__scroll-indicator" aria-hidden="true">
+      <div class="hero__scroll-line"></div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track marquee-track--fwd">
+      <div class="marquee-inner">
+        <span>CERAMIC COATING</span><span class="sep">•</span>
+        <span>PAINT CORRECTION</span><span class="sep">•</span>
+        <span>INTERIOR DETAIL</span><span class="sep">•</span>
+        <span>PPF FÓLIÁZÁS</span><span class="sep">•</span>
+        <span>EXTERIOR WASH</span><span class="sep">•</span>
+        <span>POLÍROZÁS</span><span class="sep">•</span>
+        <span>ÜVEGBEVONAT</span><span class="sep">•</span>
+        <span>KARCELTÁVOLÍTÁS</span><span class="sep">•</span>
+        <span>CERAMIC COATING</span><span class="sep">•</span>
+        <span>PAINT CORRECTION</span><span class="sep">•</span>
+        <span>INTERIOR DETAIL</span><span class="sep">•</span>
+        <span>PPF FÓLIÁZÁS</span><span class="sep">•</span>
+        <span>EXTERIOR WASH</span><span class="sep">•</span>
+        <span>POLÍROZÁS</span><span class="sep">•</span>
+        <span>ÜVEGBEVONAT</span><span class="sep">•</span>
+        <span>KARCELTÁVOLÍTÁS</span><span class="sep">•</span>
+      </div>
+    </div>
+    <div class="marquee-track marquee-track--rev">
+      <div class="marquee-inner">
+        <span>CERAMIC COATING</span><span class="sep">•</span>
+        <span>PAINT CORRECTION</span><span class="sep">•</span>
+        <span>INTERIOR DETAIL</span><span class="sep">•</span>
+        <span>PPF FÓLIÁZÁS</span><span class="sep">•</span>
+        <span>EXTERIOR WASH</span><span class="sep">•</span>
+        <span>POLÍROZÁS</span><span class="sep">•</span>
+        <span>ÜVEGBEVONAT</span><span class="sep">•</span>
+        <span>KARCELTÁVOLÍTÁS</span><span class="sep">•</span>
+        <span>CERAMIC COATING</span><span class="sep">•</span>
+        <span>PAINT CORRECTION</span><span class="sep">•</span>
+        <span>INTERIOR DETAIL</span><span class="sep">•</span>
+        <span>PPF FÓLIÁZÁS</span><span class="sep">•</span>
+        <span>EXTERIOR WASH</span><span class="sep">•</span>
+        <span>POLÍROZÁS</span><span class="sep">•</span>
+        <span>ÜVEGBEVONAT</span><span class="sep">•</span>
+        <span>KARCELTÁVOLÍTÁS</span><span class="sep">•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">SZOLGÁLTATÁSAINK</p>
+        <h2 class="section-title">Minden autó egy történet.<br>Mi szépítjük a folytatást.</h2>
+      </div>
+      <div class="services__grid">
+
+        <article class="service-card" data-delay="0">
+          <div class="service-card__img-wrap">
+            <img src="kepek/service-1.png" alt="Exterior Detail" loading="lazy" decoding="async">
+            <span class="service-card__badge">LEGNÉPSZERŰBB</span>
+          </div>
+          <div class="service-card__body">
+            <h3>EXTERIOR DETAIL</h3>
+            <p class="service-card__price">35.000 Ft-tól</p>
+            <p>Teljes külső tisztítás, kézi polímervédelem, üvegbehandzsanolás, gumi- és műanyagápolás. Az első benyomás számít — tegyük emlékezetessé.</p>
+            <a href="#contact" class="service-card__cta">Időpontot foglalok →</a>
+          </div>
+        </article>
+
+        <article class="service-card" data-delay="1">
+          <div class="service-card__img-wrap">
+            <img src="kepek/service-2.png" alt="Ceramic Coating" loading="lazy" decoding="async">
+            <span class="service-card__badge service-card__badge--gold">PRÉMIUM</span>
+          </div>
+          <div class="service-card__body">
+            <h3>CERAMIC COATING</h3>
+            <p class="service-card__price">120.000 Ft-tól</p>
+            <p>9H keménységű kerámia réteg, amely 2-5 évig védi a fényezést. Vízlepergető, karcálló, UV-védő. Egyszer befektetés, évekig eredmény.</p>
+            <a href="#contact" class="service-card__cta">Időpontot foglalok →</a>
+          </div>
+        </article>
+
+        <article class="service-card" data-delay="2">
+          <div class="service-card__img-wrap">
+            <img src="kepek/service-3.png" alt="Paint Correction" loading="lazy" decoding="async">
+            <span class="service-card__badge">SZAKÉRTŐI</span>
+          </div>
+          <div class="service-card__body">
+            <h3>PAINT CORRECTION</h3>
+            <p class="service-card__price">80.000 Ft-tól</p>
+            <p>Gépi polírozással eltávolítjuk a karcokat, örvény-jeleket és fényezéskárosodást. Az eredmény: gyárihoz közeli, tükörfényes felület.</p>
+            <a href="#contact" class="service-card__cta">Időpontot foglalok →</a>
+          </div>
+        </article>
+
+        <article class="service-card" data-delay="3">
+          <div class="service-card__img-wrap">
+            <img src="kepek/service-4.png" alt="Interior Detail" loading="lazy" decoding="async">
+            <span class="service-card__badge">TELJES KÖRŰ</span>
+          </div>
+          <div class="service-card__body">
+            <h3>INTERIOR DETAIL</h3>
+            <p class="service-card__price">25.000 Ft-tól</p>
+            <p>Mélytisztítás, szagtalanítás, bőrápolás, plasztik restauráció. A belső tér, ahol napjaid teled — legyen méltó hozzád.</p>
+            <a href="#contact" class="service-card__cta">Időpontot foglalok →</a>
+          </div>
+        </article>
+
+        <article class="service-card" data-delay="4">
+          <div class="service-card__img-wrap">
+            <img src="kepek/service-5.png" alt="PPF Fóliázás" loading="lazy" decoding="async">
+            <span class="service-card__badge service-card__badge--gold">ULTIMATE</span>
+          </div>
+          <div class="service-card__body">
+            <h3>PPF FÓLIÁZÁS</h3>
+            <p class="service-card__price">180.000 Ft-tól</p>
+            <p>Paint Protection Film — láthatatlan, öngyógyító fólia, amely megvédi a karosszériát a kőfelcsapódásoktól és a karcoktól. Életfogytig tartó befektetés.</p>
+            <a href="#contact" class="service-card__cta">Időpontot foglalok →</a>
+          </div>
+        </article>
+
+        <article class="service-card" data-delay="5">
+          <div class="service-card__img-wrap">
+            <img src="kepek/service-6.png" alt="Headlight Restoration" loading="lazy" decoding="async">
+            <span class="service-card__badge">GYORS</span>
+          </div>
+          <div class="service-card__body">
+            <h3>HEADLIGHT RESTORATION</h3>
+            <p class="service-card__price">15.000 Ft-tól</p>
+            <p>Sárgult, elhomályosult fényszórók visszaállítása az eredeti átlátszóságra. Biztonságosabb éjszakai látás, frissebb megjelenés.</p>
+            <a href="#contact" class="service-card__cta">Időpontot foglalok →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery section gallery-section" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">MUNKÁINK</p>
+        <h2 class="section-title">Előtte. Utána. Különbség.</h2>
+        <p class="section-subtitle">Minden kép valódi ügyfél, valódi eredmény. Nem szűrő, nem photoshop — csak munka.</p>
+      </div>
+    </div>
+    <div class="gallery__outer">
+      <div class="gallery__track gallery-track" id="galleryTrack">
+        <div class="gallery__item gallery-item">
+          <img src="kepek/gallery-3.png" alt="Tesla Model S" loading="lazy" decoding="async">
+          <div class="gallery__caption"><span class="gallery__car">Tesla Model S</span><span class="gallery__service">PPF Fóliázás</span></div>
+        </div>
+        <div class="gallery__item gallery-item">
+          <img src="kepek/gallery-4.jpeg" alt="Mercedes AMG GT" loading="lazy" decoding="async">
+          <div class="gallery__caption"><span class="gallery__car">Mercedes AMG GT</span><span class="gallery__service">Exterior Detail</span></div>
+        </div>
+        <div class="gallery__item gallery-item">
+          <img src="kepek/gallery-5.jpg" alt="Audi RS6" loading="lazy" decoding="async">
+          <div class="gallery__caption"><span class="gallery__car">Audi RS6</span><span class="gallery__service">Interior Detail</span></div>
+        </div>
+        <div class="gallery__item gallery-item">
+          <img src="kepek/gallery-6.png" alt="Lamborghini Urus" loading="lazy" decoding="async">
+          <div class="gallery__caption"><span class="gallery__car">Lamborghini Urus</span><span class="gallery__service">Full Detail Package</span></div>
+        </div>
+        <div class="gallery__item gallery-item">
+          <img src="kepek/gallery-7.jpg" alt="Ferrari F8" loading="lazy" decoding="async">
+          <div class="gallery__caption"><span class="gallery__car">Ferrari F8</span><span class="gallery__service">Ceramic Coating</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about section" id="about">
+    <div class="container about__inner">
+      <div class="about__text">
+        <p class="eyebrow">AZ APEX DETAIL STORY</p>
+        <h2 class="section-title">Nem azért csináljuk,<br>mert kötelező.<br><em>Azért, mert szeretjük.</em></h2>
+        <p class="about__para">2012-ben két autórajongó döntötte el, hogy a szenvedélyből hivatást csinál. Azóta több mint 847 autón hagytuk rajta a kezünket — és mindig ugyanolyan alapossággal, mint az elsőn.</p>
+        <p class="about__para">Csak professzionális, márkaneves termékeket használunk: Koch Chemie, Gyeon, Gtechniq. Mert az autód megérdemli a legjobbat.</p>
+        <div class="about__stats">
+          <div class="about__stat counter-item" data-target="847" data-suffix="+" data-decimal="0">
+            <span class="about__stat-num">0+</span>
+            <span class="about__stat-label">Elvégzett kezelés</span>
+          </div>
+          <div class="about__stat counter-item" data-target="12" data-suffix=" ÉV" data-decimal="0">
+            <span class="about__stat-num">0 ÉV</span>
+            <span class="about__stat-label">Tapasztalat</span>
+          </div>
+          <div class="about__stat counter-item" data-target="4.9" data-suffix="★" data-decimal="1">
+            <span class="about__stat-num">0★</span>
+            <span class="about__stat-label">Google értékelés</span>
+          </div>
+          <div class="about__stat">
+            <span class="about__stat-num">100%</span>
+            <span class="about__stat-label">Elégedett ügyfél</span>
+          </div>
+        </div>
+      </div>
+      <div class="about__image" data-delay="1">
+        <img src="kepek/workshop.png" alt="Az Apex Detail műhely" loading="lazy" decoding="async">
+        <div class="about__image-accent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">HOGYAN DOLGOZUNK</p>
+        <h2 class="section-title">Az Apex Detail módszer</h2>
+        <p class="section-subtitle">Négy lépés a tökéletes eredményhez</p>
+      </div>
+      <div class="process__grid">
+        <div class="process__step" data-delay="0">
+          <div class="process__num">01</div>
+          <h3>KONZULTÁCIÓ</h3>
+          <p>Felmérjük az autó állapotát, megismerjük az elvárásokat. Nincs rejtett költség, nincs meglepetés.</p>
+        </div>
+        <div class="process__step" data-delay="1">
+          <div class="process__num">02</div>
+          <h3>ELŐKÉSZÍTÉS</h3>
+          <p>Mélytisztítás, kémiai dekontamináció, clay bar kezelés. Az alap, amin minden más múlik.</p>
+        </div>
+        <div class="process__step" data-delay="2">
+          <div class="process__num">03</div>
+          <h3>KEZELÉS</h3>
+          <p>Kézzel, aprólékosan, türelemmel. Minden részlet számít — a küszöbtől a tetőig.</p>
+        </div>
+        <div class="process__step" data-delay="3">
+          <div class="process__num">04</div>
+          <h3>MINŐSÉGELLENŐRZÉS</h3>
+          <p>LED-es fényes vizsgálat, részletes dokumentáció, ügyfélátadás. Addig nem adjuk ki, amíg mi magunk nem vagyunk elégedettek.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">VÉLEMÉNYEK</p>
+        <h2 class="section-title">Amit ügyfeleink mondanak</h2>
+      </div>
+      <div class="testimonials__grid">
+        <article class="testimonial testimonial-item" data-delay="0">
+          <div class="testimonial__stars">★★★★★</div>
+          <p class="testimonial__text">"Már három éve az Apex Detail kezeli az autómat. Ceramic coating után az autóm egy éve néz ki, mint új. Semmi más nem is jön szóba többé."</p>
+          <div class="testimonial__author">
+            <span class="testimonial__name">Kovács Ábrahám</span>
+            <span class="testimonial__car">BMW M5 tulajdonos</span>
+          </div>
+        </article>
+        <article class="testimonial testimonial-item" data-delay="1">
+          <div class="testimonial__stars">★★★★★</div>
+          <p class="testimonial__text">"PPF fóliázásra vittem be, és lenyűgözött a precizitás. Minden szál hajszálon pontos. Igazi profik."</p>
+          <div class="testimonial__author">
+            <span class="testimonial__name">Balogh Petra</span>
+            <span class="testimonial__car">Porsche 911 tulajdonos</span>
+          </div>
+        </article>
+        <article class="testimonial testimonial-item" data-delay="2">
+          <div class="testimonial__stars">★★★★★</div>
+          <p class="testimonial__text">"Paint correction után nem ismertem rá az autómra. Azt hittem, el kell fényeztetni — ehelyett alig többe került, és gyárhoz közeli az eredmény."</p>
+          <div class="testimonial__author">
+            <span class="testimonial__name">Tóth Gergely</span>
+            <span class="testimonial__car">Tesla Model S tulajdonos</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact section cta-section" id="contact">
+    <div class="contact__bg cta-bg">
+      <img src="https://picsum.photos/seed/darkcar-night/1920/1080" alt="" loading="lazy" decoding="async" aria-hidden="true">
+      <div class="contact__overlay"></div>
+    </div>
+    <div class="container contact__inner">
+      <div class="contact__headline">
+        <p class="eyebrow">KAPCSOLAT</p>
+        <h2 class="section-title contact__big-title cta-title">KÉSZEN ÁLLSZ,<br>HOGY ÚJJÁSZÜLESSÉK?</h2>
+        <p class="section-subtitle">Foglalj időpontot még ma — az első konzultáció díjmentes.</p>
+      </div>
+      <div class="contact__content">
+        <div class="contact__info">
+          <div class="contact__detail">
+            <span class="contact__icon">&#128205;</span>
+            <span>Budapest, XIV. kerület, Mexikói út 14.</span>
+          </div>
+          <div class="contact__detail">
+            <span class="contact__icon">&#128222;</span>
+            <a href="tel:+36301234567">+36 30 123 4567</a>
+          </div>
+          <div class="contact__detail">
+            <span class="contact__icon">&#128231;</span>
+            <a href="mailto:hello@apexdetail.hu">hello@apexdetail.hu</a>
+          </div>
+          <div class="contact__detail">
+            <span class="contact__icon">&#9200;</span>
+            <span>H-P: 8:00–18:00 &nbsp;|&nbsp; Szo: 9:00–14:00</span>
+          </div>
+          <div class="contact__map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2694.9!2d19.09!3d47.51!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4741dc00000001%3A0x0!2zQnVkYXBlc3QsIE1leGlrw7NpIMO6dCAxNA!5e0!3m2!1shu!2shu!4v1700000000000!5m2!1shu!2shu"
+              width="100%" height="240" style="border:0; filter: invert(90%) hue-rotate(180deg) grayscale(20%) brightness(0.9);"
+              allowfullscreen="" loading="lazy" title="Apex Detail helyszíne Budapest XIV. kerület"></iframe>
+          </div>
+        </div>
+        <form class="contact__form" id="contactForm" data-delay="1" novalidate>
+          <div class="form-group">
+            <input type="text" id="name" name="name" placeholder=" " required autocomplete="name">
+            <label for="name">Teljes neve *</label>
+          </div>
+          <div class="form-group">
+            <input type="tel" id="phone" name="phone" placeholder=" " required autocomplete="tel">
+            <label for="phone">Telefonszám *</label>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" name="email" placeholder=" " autocomplete="email">
+            <label for="email">E-mail cím</label>
+          </div>
+          <div class="form-group">
+            <input type="text" id="car" name="car" placeholder=" " required>
+            <label for="car">Autó típusa *</label>
+          </div>
+          <div class="form-group form-group--select">
+            <select id="service" name="service" required>
+              <option value="" disabled selected></option>
+              <option value="exterior">Exterior Detail — 35.000 Ft-tól</option>
+              <option value="ceramic">Ceramic Coating — 120.000 Ft-tól</option>
+              <option value="paint">Paint Correction — 80.000 Ft-tól</option>
+              <option value="interior">Interior Detail — 25.000 Ft-tól</option>
+              <option value="ppf">PPF Fóliázás — 180.000 Ft-tól</option>
+              <option value="headlight">Headlight Restoration — 15.000 Ft-tól</option>
+            </select>
+            <label for="service">Kívánt szolgáltatás *</label>
+            <span class="select-arrow">&#8595;</span>
+          </div>
+          <div class="form-group form-group--textarea">
+            <textarea id="message" name="message" placeholder=" " rows="4"></textarea>
+            <label for="message">Egyéb megjegyzés</label>
+          </div>
+          <button type="submit" class="btn btn--gold btn--full magnetic-btn" id="submitBtn">
+            <span>IDŐPONTOT FOGLALOK</span>
+          </button>
+          <p class="form__success" id="formSuccess" aria-live="polite" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__big-logo" aria-hidden="true">APEX DETAIL</div>
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <svg viewBox="0 0 180 44" xmlns="http://www.w3.org/2000/svg" class="footer__logo" aria-label="Apex Detail">
+          <text x="0" y="32" font-family="Cormorant Garamond" font-size="30" font-weight="600"
+            fill="#B8965A" letter-spacing="7">APEX</text>
+          <text x="2" y="43" font-family="DM Sans" font-size="10" font-weight="300"
+            fill="#B8965A" letter-spacing="5" opacity="0.8">DETAIL</text>
+        </svg>
+        <p class="footer__tagline">Prémium autókozmetika Budapest szívében</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigáció">
+        <a href="#services">Szolgáltatások</a>
+        <a href="#gallery">Munkáink</a>
+        <a href="#about">Rólunk</a>
+        <a href="#">ÁSZF</a>
+        <a href="#">Adatkezelés</a>
+      </nav>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram" class="footer__social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Facebook" class="footer__social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="TikTok" class="footer__social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+          </svg>
+        </a>
+      </div>
+      <p class="footer__copy">© <span id="copyrightYear">2025</span> Apex Detail. Minden jog fenntartva.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
